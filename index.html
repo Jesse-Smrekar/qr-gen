@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f0f2f5;
+      color: #1a1a1a;
+    }
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+    .input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: #4a90d9; }
+    button {
+      padding: 0.6rem 1.2rem;
+      background: #4a90d9;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #3a7bc8; }
+    .error {
+      color: #d9534f;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      min-height: 1.2em;
+    }
+    canvas { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>QR Code Generator</h1>
+    <div class="input-row">
+      <input type="text" id="urlInput" placeholder="Enter a URL..." />
+      <button id="generateBtn">Generate</button>
+    </div>
+    <div class="error" id="error"></div>
+    <canvas id="qrCanvas"></canvas>
+  </div>
+
+  <script src="qr.js"></script>
+  <script>
+    const input = document.getElementById("urlInput");
+    const btn = document.getElementById("generateBtn");
+    const canvas = document.getElementById("qrCanvas");
+    const error = document.getElementById("error");
+
+    function generateQR() {
+      const url = input.value.trim();
+      error.textContent = "";
+      canvas.width = 0;
+      canvas.height = 0;
+      if (!url) { error.textContent = "Please enter a URL."; return; }
+      try {
+        const qr = QRCode.generate(url);
+        QRCode.renderToCanvas(canvas, qr);
+      } catch (e) {
+        error.textContent = e.message;
+      }
+    }
+
+    btn.addEventListener("click", generateQR);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") generateQR(); });
+  </script>
+</body>
+</html>
